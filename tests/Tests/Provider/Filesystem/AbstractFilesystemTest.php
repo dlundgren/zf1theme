@@ -8,11 +8,12 @@
 namespace ZfTheme\Tests\Provider\Filesystem;
 
 use org\bovigo\vfs\vfsStream;
+use PHPUnit\Framework\TestCase;
 
 //use ZfTheme\Provider\Filesystem\AbstractFilesystem;
 
 class AbstractFilesystemTest
-	extends \PHPUnit_Framework_TestCase
+	extends TestCase
 {
 	private static $themeDirectories = array(
 		'single'   => array(
@@ -107,7 +108,7 @@ class AbstractFilesystemTest
 
 	public function testAddPathThrowsInvalidArgumentException()
 	{
-		$this->setExpectedException('InvalidArgumentException');
+		$this->expectException('InvalidArgumentException');
 
 		$mock = $this->getMockForAbstractClass(
 					 'ZfTheme\DefinitionProvider\Filesystem\AbstractFilesystem', array(null), '', true, true, true, array(

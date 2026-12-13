@@ -105,7 +105,7 @@ class Manager
 	/**
 	 * Returns the current view used
 	 *
-	 * @return \Zend_View
+	 * @return \Zend_View|null
 	 */
 	public function getView()
 	{

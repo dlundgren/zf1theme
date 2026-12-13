@@ -1,26 +1,41 @@
 {
-  "name"              : "dlundgren/zf1theme",
-  "description"       : "Zend Framework 1 Theme component",
-  "license"           : "mit",
-  "authors"           : [
+  "name": "dlundgren/zf1theme",
+  "description": "Zend Framework 1 Theme component",
+  "minimum-stability": "alpha",
+  "license": "mit",
+  "authors": [
     {
-      "name"  : "David Lundgren",
-      "email" : "dlundgren@syberisle.net"
+      "name": "David Lundgren",
+      "email": "dlundgren@syberisle.net"
     }
   ],
-  "autoload"          : {
-    "psr-4" : {
-      "ZfTheme\\" : "src/"
+  "autoload": {
+    "psr-4": {
+      "ZfTheme\\": "src/"
     }
   },
-  "require"           : {
-    "php"                          : ">=5.4.0",
-    "zendframework/zendframework1" : "1.12.*",
-    "symfony/yaml"                 : "2.5.*"
+  "autoload-dev": {
+    "psr-4": {
+      "ZfTheme\\Tests\\": "tests/Tests/"
+    }
   },
-  "require-dev"       : {
-    "phpunit/phpunit"    : "3.7.*",
-    "mikey179/vfsStream" : "1.*",
-    "codeclimate/php-test-reporter": "dev-master"
+  "require": {
+    "php": ">=7.4.0",
+    "shardj/zf1-future": "^1.28"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^9.6",
+    "mikey179/vfsstream": "1.*",
+    "phpstan/phpstan": "^2.2",
+    "symfony/yaml": "^5.4 || ^6.4 || ^7.0"
+  },
+  "scripts" : {
+    "test": "vendor/bin/phpunit",
+    "test:ci": "vendor/bin/phpunit",
+    "test:html": "vendor/bin/phpunit --coverage-html build/html",
+    "stan": "vendor/bin/phpstan analyze -l 5 src"
+  },
+  "suggest": {
+    "symfony/yaml": "Required to use ZfTheme\\DefinitionProvider\\Filesystem\\ThemeYaml (^5.4 || ^6.4 || ^7.0)"
   }
 }

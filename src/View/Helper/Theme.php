@@ -29,10 +29,10 @@ class Theme
 	public function theme(\ZfTheme\Theme $theme = null)
 	{
 		if ($theme) {
+			// @phpstan-ignore property.notFound (Magic view variable)
 			$this->theme = $this->view->theme = $theme;
 		}
-		else {
-			return $this->theme;
-		}
+
+		return $this->theme;
 	}
 }

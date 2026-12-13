@@ -45,14 +45,14 @@ interface Theme
 	/**
 	 * Returns whether or not this theme uses other themes
 	 *
-	 * @return \ZfTheme\Theme
+	 * @return bool
 	 */
 	public function hasParentThemes();
 
 	/**
 	 * Returns the themes that this
 	 *
-	 * @return \ZfTheme\Theme
+	 * @return array
 	 */
 	public function getParentThemes();
 

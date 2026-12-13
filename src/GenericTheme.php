@@ -31,6 +31,11 @@ class GenericTheme
 	protected $parentThemes = array();
 
 	/**
+	 * @var array Options
+	 */
+	protected $options = array();
+
+	/**
 	 * Constructor
 	 *
 	 * @param array $options
@@ -69,9 +74,9 @@ class GenericTheme
 	}
 
 	/**
-	 * Returns whether or not there are parent themes
+	 * Returns whether there are parent themes
 	 *
-	 * @return bool|mixed
+	 * @return bool
 	 */
 	public function hasParentThemes()
 	{

@@ -7,11 +7,12 @@
  */
 namespace ZfTheme\Tests\DefinitionProvider\Filesystem;
 
+use PHPUnit\Framework\TestCase;
 use ZfTheme\DefinitionProvider\Filesystem\ThemeJson;
 use org\bovigo\vfs\vfsStream;
 
 class ThemeJsonTest
-	extends \PHPUnit_Framework_TestCase
+	extends TestCase
 {
 	private static $themeDirectories = array(
 		'single'   => array(
@@ -52,7 +53,7 @@ class ThemeJsonTest
 		$expected['id']   = 'buffalo';
 		$expected['path'] = $root->getChild('single')->getChild('buffalo')->url();
 
-		$this->setExpectedException('Zend_Json_Exception');
-		$buffalo          = $provider->find('buffalo');
+		$this->expectException('Zend_Json_Exception');
+		$provider->find('buffalo');
 	}
 }

@@ -57,7 +57,7 @@ abstract class AbstractFilesystem
 	/**
 	 * Adds the given path(s)
 	 *
-	 * @param array|string $path
+	 * @param mixed $path
 	 * @return AbstractFilesystem
 	 * @throws \InvalidArgumentException
 	 */
@@ -131,6 +131,10 @@ abstract class AbstractFilesystem
 	 */
 	protected function getDefinitionFilename()
 	{
+		if (!defined("static::DEFINITION_FILENAME")) {
+			throw new \LogicException("Must define DEFINITION_FILENAME in " . static::class);
+		}
+
 		return static::DEFINITION_FILENAME;
 	}
 

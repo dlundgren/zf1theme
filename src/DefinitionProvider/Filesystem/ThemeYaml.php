@@ -33,11 +33,6 @@ class ThemeYaml
 	const DEFINITION_FILENAME = 'theme.yml';
 
 	/**
-	 * @var \Symfony\Component\Yaml\Yaml the yaml parser instance
-	 */
-	private $yamlParser;
-
-	/**
 	 * Returns the decoded data
 	 *
 	 * @param $file
@@ -45,20 +40,6 @@ class ThemeYaml
 	 */
 	protected function decodeFile($file)
 	{
-		return $this->getYamlParser()->parse(file_get_contents($file));
-	}
-
-	/**
-	 * Returns the yaml parser instance
-	 *
-	 * @return Yaml
-	 */
-	private function getYamlParser()
-	{
-		if (!$this->yamlParser) {
-			$this->yamlParser = new Yaml();
-		}
-
-		return $this->yamlParser;
+		return (new Yaml())->parse(file_get_contents($file));
 	}
 }

@@ -4,7 +4,7 @@
 
 A way to manage themes for a Zend Framework 1 project.
 
-The goal is to store all of the themes in one location to make it easier to locate views, layouts, helpers, and assets for a theme instead of them being located in multiple different directories
+The goal is to store the themes in one location to make it easier to locate views, layouts, helpers, and assets for a theme instead of them being located in multiple different directories
 
 ## Basic Usage
 

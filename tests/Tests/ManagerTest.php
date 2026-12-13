@@ -8,13 +8,13 @@
 namespace ZfTheme\Tests;
 
 use org\bovigo\vfs\vfsStream;
+use PHPUnit\Framework\TestCase;
 use ZfTheme\DefinitionProvider\PhpArray;
-use ZfTheme\GenericTheme;
 use ZfTheme\Manager;
 use ZfTheme\Test\EchoDefinitionProvider;
 
 class ManagerTest
-	extends \PHPUnit_Framework_TestCase
+	extends TestCase
 {
 	public function testConstructor()
 	{
@@ -22,19 +22,16 @@ class ManagerTest
 		$manager  = new Manager($provider);
 
 		self::assertEquals(array($provider), $manager->getProviders());
+		self::assertEmpty($manager->getView());
 	}
 
 	public function testSetProvidersThrowsException()
 	{
-		$provider = new EchoDefinitionProvider();
-		$manager = new Manager($provider);
-
-		$this->setExpectedException('InvalidArgumentException');
-		
-		$manager->setProviders(new \stdClass());
+		$this->expectException('InvalidArgumentException');
+		new Manager(new \stdClass());
 	}
 
-	public function testAddProviderAppendsToTheListOfProviders()
+	public function testAddProvider()
 	{
 		$provider = new EchoDefinitionProvider();
 		$manager  = new Manager($provider);
@@ -56,23 +53,8 @@ class ManagerTest
 	{
 		$manager = new Manager(new PhpArray(array()));
 
-		$this->setExpectedException("RuntimeException");
+		$this->expectException("RuntimeException");
 		$manager->newTheme('blah');
-	}
-
-	public function testNewThemeWithSimpleTheme()
-	{
-		$themes  = array(
-			'admin' => array(
-				'id'   => 'admin',
-				'path' => 'super',
-			)
-		);
-		$manager = new Manager(new PhpArray($themes));
-
-		$admin = $manager->newTheme('admin');
-		self::assertInstanceOf('ZfTheme\GenericTheme', $admin);
-		self::assertEquals('admin', $admin->getId());
 	}
 
 	public function testNewThemeReturnsCustomThemeClass()
@@ -80,12 +62,12 @@ class ManagerTest
 		$class = 'NewThemeCustomClassTest';
 		if (!class_exists($class)) {
 			$structure = array(
-				'adminasdf' => array(
+				'admin' => array(
 					'theme.php' => '<?php class NewThemeCustomClassTest extends \ZfTheme\GenericTheme {}'
 				)
 			);
 			$vfs       = vfsStream::create($structure);
-			$path      = $vfs->getChild('adminasdf')->url();
+			$path      = $vfs->getChild('admin')->url();
 		}
 		else {
 			// the class has already been loaded do not try again
@@ -103,6 +85,21 @@ class ManagerTest
 
 		$admin = $manager->newTheme('admin');
 		self::assertInstanceOf($class, $admin);
+	}
+
+	public function testNewThemeWithSimpleTheme()
+	{
+		$themes  = array(
+			'admin' => array(
+				'id'   => 'admin',
+				'path' => 'super',
+			)
+		);
+		$manager = new Manager(new PhpArray($themes));
+
+		$admin = $manager->newTheme('admin');
+		self::assertInstanceOf('ZfTheme\GenericTheme', $admin);
+		self::assertEquals('admin', $admin->getId());
 	}
 
 	public function testSharedThemeIsShared()
@@ -150,9 +147,6 @@ class ManagerTest
 		self::assertEquals(array('generic' => $generic), $admin->getParentThemes());
 	}
 
-	/**
-	 * @todo finish this test --- bad dolph ^ dlundgren
-	 */
 	public function testThemeRegistersWithView()
 	{
 		$themes  = array(

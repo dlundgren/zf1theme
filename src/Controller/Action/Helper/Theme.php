@@ -28,6 +28,8 @@ class Theme
 	public function setTheme(\ZfTheme\Theme $theme)
 	{
 		$this->theme = $theme;
+
+		/** @var \ZfTheme\View\Helper\Theme|\Zend_View_Interface $view */
 		$view        = $this->getActionController()->view;
 		$view->theme($theme);
 

@@ -7,11 +7,12 @@
  */
 namespace ZfTheme\Tests\DefinitionProvider\Filesystem;
 
+use PHPUnit\Framework\TestCase;
 use ZfTheme\DefinitionProvider\Filesystem\ThemeYaml;
 use org\bovigo\vfs\vfsStream;
 
 class ThemeYamlTest
-	extends \PHPUnit_Framework_TestCase
+	extends TestCase
 {
 	private static $yamlDecoded = array(
 		'super'     => 'duper',
@@ -40,7 +41,7 @@ class ThemeYamlTest
 			'buffalo' => array(
 				'theme.txt' => '{}'
 			),
-			'momo' => array(
+			'kakaw' => array(
 				'theme.yml' => "super: \"duper\"\nsomething: \n - 1\n - 2\n'"
 			)
 		)
@@ -61,11 +62,11 @@ class ThemeYamlTest
 	{
 		$root             = vfsStream::setup('themes', null, self::$themeDirectories);
 		$provider         = new ThemeYaml(array($root->getChild('multiple')->url(), $root->getChild('single')->url()));
-//		$expected         = self::$yamlDecoded;
-//		$expected['id']   = 'momo';
-//		$expected['path'] = $root->getChild('single')->getChild('momo')->url();
+		$expected         = self::$yamlDecoded;
+		$expected['id']   = 'kakaw';
+		$expected['path'] = $root->getChild('single')->getChild('kakaw')->url();
 
-		$this->setExpectedException("Symfony\\Component\\Yaml\\Exception\\ParseException");
-		$momo            = $provider->find('momo');
+		$this->expectException("Symfony\Component\Yaml\Exception\ParseException");
+		$provider->find('kakaw');
 	}
 }
